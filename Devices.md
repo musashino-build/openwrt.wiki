@@ -1,0 +1,68 @@
+# Devices (Router)
+このリポジトリ内で弄ってるルータなど。
+
+## Buffalo WHR-G300N (master)
+dtsでmtdパーティションが定義されておらず、起動中にKernelPanicを起こす問題を修正。
+-> 2017/08 末辺りにLEDE公式で修正された
+
+- ~~ただしネットワーク周りが挙動不審で、WANとLANをブリッジするとループ（？）っぽい挙動を起こし、過負荷に陥って死ぬ~~
+  - いつの間にか修正されていた（2017/01/22 確認）
+- SoCのスペック的にパワーは無し
+- Flashが4MBポッキリなので、USB関連無いとはいえぶっちゃけキツイ
+- シリアル立ててコンソール読んで、U-Bootのコマンドラインから`$run ut_fw`を実行。そうすると192.168.1.2にfirmware.binをTFTPで取りに行くので、sysupgradeファームを取らせればOK
+- 公式では何故かコードはあるのに生成されなくなっていたTFTPイメージも生成するよう修正
+  - デフォルトで起動時に4秒間のみTFTPのPUTを受け付けるため、そこに投げつければOK
+    - G301Nのようなブートローダの設定は不要
+
+## Buffalo WZR-900DHP (master)
+torvalds/linux のdtsにて、LEDが定義されておらずLuCIから設定できない問題を修正。
+
+- SoC 1c1T 800MHz, Flash 128MB, RAM 256MBとそれなりのスペック
+- USB 3.0 Type-A搭載
+- 以前導入したときはCFE miniWebServerからの導入で問題なかったような気がするものの、最近試したらNG。CFEからnflash1.trx2をeraseしたうえでnflash1.trxにフラッシュするやり方に
+    - ちょくちょくI/O errorを出すようになった個体がある（普通に動くけどsysupgradeでコケることがある）
+- WZR-900DHP2とハード的には同一の模様
+
+## Nexx WT1520 (musashino)
+~~dtsにreset buttonが定義されておらず、ネットワークの設定をしくじるとシリアル無しでは詰む問題を修正。~~
+
+~~修正したコードがKernel 4.9辺りから動作せず、諦めて修正部分を削除~~
+
+  → 再度修正を試行して解決、LEDE-ProjectにPRを投げてマージ済み
+
+LuCIのSwitch設定に表示されていた実際には存在しないポートを削除。
+
+- リセットボタン関連の情報は [もくのすけのスペース](https://mokunosuke.wordpress.com/2014/10/20/windows%e4%bd%bf%e3%81%84%e3%81%aeopenwrt%ef%bc%88%e3%83%93%e3%83%ab%e3%83%89%e7%b7%a8%ef%bc%89/) より（多謝）
+- WAN x1, LAN x1の2ポート構成
+- Flashが4MBなうえ、USB周りのパッケージも必要なのでWHR-G300N以上につらい
+- メーカーファームのWebUIからfactoryイメージを投入、もしくはシリアルを読んでU-Bootからsysupgradeファームを投げつけるか、オリジナルファームで立ち上がっているtelnetを利用する（[参考](http://nullpoarchives.orz.hm/dn-84749_openwrt.html)）
+
+## Nexx WT3020 (musashino)
+LuCIのSwitch設定で表示されていた、実際には存在しないポートを削除。
+
+- WT1520同様、WAN x1, LAN x1 計2ポート構成
+- Flashが8MBのため、WT1520よりも一気に楽になる
+- WT1520と同様に投入
+
+## Planex VR500 (musashino)
+Flashの扱いに関する、srchack氏のパッチを導入。無しでは再起動に失敗する。
+
+- 前から投げられてるのに一向にマージされないとかなんとか
+    - 最近動きがあったらしい（？）
+- SoC 2C4T 880MHz, Flash 64MB, RAM 256MB
+- USB 3.0 Type-A, 2.0 Type-A 各1ポート搭載
+- srchack氏のブログに紹介されている通り、純正ファームのWebUIからinitramfsファーム投入後、そこからsysupgradeファームで上書き
+- ハード的にはVR500-A1が同一っぽい？
+
+## IO-DATA WN-G300DGR (musashino)
+2chのOpenWrtスレで話題が出ており、気になったため試しに機種サポートを追加してみたもの
+
+- WAN x1, LAN x3 計4ポート構成
+  - SoC は RT3052 だがスイッチチップ (RTL8366RB) を別途搭載し、全ポート 1Gbps 対応を実現
+- Flash 4MB, RAM 32MB
+- 実機で動作確認済み
+- 大半のコードは構成が似通っている Sitecom WL-351 からの流用
+- WN-G300DGRのパーティション構成がどうしても把握することができなかったため、実機で挙動を確認した結果から推測
+  - 現状のコードでは（判明している中で）メーカーファームでのパーティションを1つ潰してしまっているが、このパーティションを切り分けるとOpenWrt用の領域が不足する（妥協）
+- USBポート使用可（taiha.net/jenkins でのビルドは最低限のパッケージのみ）
+- 実機へのファーム投入については [ここ](http://royalwin.blog.so-net.ne.jp/2013-02-20) を参考

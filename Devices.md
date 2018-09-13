@@ -1,4 +1,4 @@
-# ramips devices
+# devices
 現在所有している機種の一覧
 
 ## targets

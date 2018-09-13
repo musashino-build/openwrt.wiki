@@ -3,7 +3,6 @@
 
 ## targets
 
-- [ar71xx/ath79](Devices_target/Devices_ar71xx-ath79.md)
-- [ramips](Devices_target/Devices_ramips.md)
-- [(other)](Devices_target/Devices_other.md)
-
+- ar71xx/ath79 (Devices_ar71xx-ath79.md)
+- ramips (Devices_ramips.md)
+- other (Devices_other.md)

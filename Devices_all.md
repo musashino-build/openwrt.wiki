@@ -27,7 +27,7 @@
 			<td>MT7620N</td>
 		</tr>
 		<tr>
-			<td rowspan="10">BUFFALO</td>
+			<td rowspan="11">BUFFALO</td>
 			<td>WHR-G300N</td>
 			<td>RT3052F</td>
 		</tr>
@@ -46,6 +46,10 @@
 		<tr>
 			<td>WZR-900DHP</td>
 			<td>BCM47081A0</td>
+		</tr>
+		<tr>
+			<td>WZR-HP-AG300H</td>
+			<td>AR7161</td>
 		</tr>
 		<tr>
 			<td>WZR-HP-G300NH</td>

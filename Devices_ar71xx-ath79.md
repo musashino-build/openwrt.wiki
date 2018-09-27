@@ -22,7 +22,7 @@
 		<tr>
 			<td>WZR-450HP</td>
 			<td>AR7242</td>
-			<td>ar71xx (WZR-HP-G450H) / (ath79: WIP)</td>
+			<td>ar71xx (WZR-HP-G450H) / ath79</td>
 		</tr>
 		<tr>
 			<td>WZR-HP-AG300H</td>
@@ -47,7 +47,7 @@
 		<tr>
 			<td>WZR-HP-G450H</td>
 			<td>AR7242</td>
-			<td>ar71xx / (ath79: WIP)</td>
+			<td>ar71xx / ath79</td>
 		</tr>
 		<tr>
 			<td>ELECOM</td>
@@ -86,7 +86,7 @@
 			<td rowspan="2">BUFFALO</td>
 			<td>BHR-4GRV</td>
 			<td>AR7242</td>
-			<td>ar71xx (WZR-HP-G450H) / (ath79: WIP)</td>
+			<td>ar71xx (WZR-HP-G450H) / ath79</td>
 		</tr>
 		<tr>
 			<td>BHR-4GRV2</td>

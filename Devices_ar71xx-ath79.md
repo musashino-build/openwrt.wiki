@@ -50,10 +50,15 @@
 			<td>ar71xx / ath79</td>
 		</tr>
 		<tr>
-			<td>ELECOM</td>
+			<td rowspan="2">ELECOM</td>
 			<td>WRC-300GHBK2-I</td>
 			<td>QCA9563</td>
 			<td>ath79</td>
+		</tr>
+		<tr>
+			<td>WRC-1750GHBK2-C</td>
+			<td>QCA9563</td>
+			<td>(ath79: WIP)</td>
 		</tr>
 		<tr>
 			<td rowspan="2">I-O DATA</td>

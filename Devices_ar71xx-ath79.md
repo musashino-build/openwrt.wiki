@@ -40,7 +40,7 @@
 			<td>ar71xx (WZR-HP-G300NH) / (ath79: WIP)</td>
 		</tr>
 		<tr>
-			<td>WZR-HP-G302H</td>
+			<td>WZR-HP-G302H A1A0</td>
 			<td>AR7242</td>
 			<td>ar71xx (WZR-HP-G300NH2) / (ath79: WIP)</td>
 		</tr>

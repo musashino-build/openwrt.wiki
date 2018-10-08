@@ -42,7 +42,7 @@
 		<tr>
 			<td>WZR-HP-G302H A1A0</td>
 			<td>AR7242</td>
-			<td>ar71xx (WZR-HP-G300NH2) / (ath79: WIP)</td>
+			<td>ar71xx (WZR-HP-G300NH2) / ath79</td>
 		</tr>
 		<tr>
 			<td>WZR-HP-G450H</td>
@@ -50,13 +50,18 @@
 			<td>ar71xx / ath79</td>
 		</tr>
 		<tr>
-			<td rowspan="2">ELECOM</td>
+			<td rowspan="3">ELECOM</td>
 			<td>WRC-300GHBK2-I</td>
 			<td>QCA9563</td>
 			<td>ath79</td>
 		</tr>
 		<tr>
 			<td>WRC-1750GHBK2-C</td>
+			<td>QCA9563</td>
+			<td>(ath79: WIP)</td>
+		</tr>
+		<tr>
+			<td>WRC-1750GHBK2-I</td>
 			<td>QCA9563</td>
 			<td>(ath79: WIP)</td>
 		</tr>

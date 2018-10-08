@@ -30,7 +30,11 @@
 			<td>MT7621A</td>
 		</tr>
 		<tr>
-			<td rowspan="2">ELECOM</td>
+			<td rowspan="3">ELECOM</td>
+			<td>WRC-733GHBK</td>
+			<td>MT7620A</td>
+		</tr>
+		<tr>
 			<td>WRC-1167GHBK2-S</td>
 			<td>MT7621A</td>
 		</tr>

@@ -66,10 +66,15 @@
 			<td>(ath79: WIP)</td>
 		</tr>
 		<tr>
-			<td rowspan="2">I-O DATA</td>
+			<td rowspan="3">I-O DATA</td>
 			<td>WN-AC1167DGR</td>
 			<td>QCA9557</td>
 			<td>ath79</td>
+		</tr>
+		<tr>
+			<td>WN-AC1600DGR</td>
+			<td>QCA9557</td>
+			<td>(ath79: WIP)</td>
 		</tr>
 		<tr>
 			<td>WN-AC1600DGR2</td>

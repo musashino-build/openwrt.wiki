@@ -14,15 +14,26 @@
 	</thead>
 	<tbody>
 		<tr>
-			<td rowspan="2">BUFFALO</td>
+			<td rowspan="3">BUFFALO</td>
 			<td>WZR-900DHP</td>
 			<td>BCM47081A0</td>
 			<td>bcm53xx</td>
 		</tr>
 		<tr>
+			<td>WSR-1166DHP3</td>
+			<td>RTL8197F</td>
+			<td>None</td>
+		</tr>
+		<tr>
 			<td>WXR-2533DHP</td>
 			<td>IPQ8064</td>
 			<td>WIP (ipq806x)</td>
+		</tr>
+		<tr>
+			<td>I-O DATA</td>
+			<td>WN-G300GR</td>
+			<td>RTL8198</td>
+			<td>None</td>
 		</tr>
 		<tr>
 			<td>NEC</td>

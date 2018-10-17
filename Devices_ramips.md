@@ -51,10 +51,15 @@
 			<td>ramips/mt7621</td>
 		</tr>
 		<tr>
-			<td rowspan="3">I-O DATA</td>
+			<td rowspan="4">I-O DATA</td>
 			<td>WN-G300DGR</td>
 			<td>RT3052F</td>
 			<td>None, Private (ramips/rt305x)</td>
+		</tr>
+		<tr>
+			<td>WN-AC1167GR</td>
+			<td>MT7620A</td>
+			<td>WIP (ramips/mt7620)</td>
 		</tr>
 		<tr>
 			<td>WN-GX300GR</td>
